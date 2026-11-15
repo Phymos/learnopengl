@@ -51,10 +51,13 @@ int main() {
 
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback); 
     
-    float vertices[]{
+    float triangle1[]{
         -0.2f, 0.0f, 0.0f,  // triangle 1, right
         -0.8f, 0.0f, 0.0f,  // triangle 1, left
         -0.5f, 0.7f, 0.0f,   // triangle 1, top
+    };
+
+    float triangle2[]{
         0.2f, 0.0f, 0.0f,  // triangle 2, right
         0.8f, 0.0f, 0.0f,  // triangle 2, left
         0.5f, 0.7f, 0.0f,   // triangle 2, top
@@ -65,23 +68,31 @@ int main() {
         1,2,3 // second triangle
     }; */
 
-    unsigned int VAO;
-    glGenVertexArrays(1, &VAO);
-
-    unsigned int VBO;
-    glGenBuffers(1, &VBO); 
+    unsigned int VAO[2], VBO[2];
+    glGenVertexArrays(2, VAO);
+    glGenBuffers(2, VBO); 
 
     //unsigned int EBO;
     //glGenBuffers(1, &EBO);
 
-    glBindVertexArray(VAO);
+    //  ------first triangle--------
+    glBindVertexArray(VAO[0]);
 
-    glBindBuffer(GL_ARRAY_BUFFER, VBO);
-    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[0]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(triangle1), triangle1, GL_STATIC_DRAW);
 
     //glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
     //glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
 
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+    glEnableVertexAttribArray(0);
+
+    //  ------second triangle--------
+    glBindVertexArray(VAO[1]);
+
+    glBindBuffer(GL_ARRAY_BUFFER, VBO[1]);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(triangle2), triangle2, GL_STATIC_DRAW);
+    
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
     glEnableVertexAttribArray(0);
 
@@ -126,8 +137,6 @@ int main() {
     std::cout << "ERROR::SHADER::PROGRAM::LINKING_FAILED\n" << infoLog << std::endl;
     }
 
-    
-
     while(!glfwWindowShouldClose(window))
     {
         processInput(window);
@@ -142,8 +151,13 @@ int main() {
         glBindVertexArray(0);
         */
 
-        glBindVertexArray(VAO);
-        glDrawArrays(GL_TRIANGLES, 0, 6);
+        glBindVertexArray(VAO[0]);
+        glDrawArrays(GL_TRIANGLES, 0, 3);
+
+        glBindVertexArray(VAO[1]);
+        glDrawArrays(GL_TRIANGLES, 0, 3);
+
+        glBindVertexArray(0);
 
         glfwSwapBuffers(window);
         glfwPollEvents();    
