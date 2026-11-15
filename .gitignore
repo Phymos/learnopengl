@@ -1,0 +1,8 @@
+# derlenmiş dosyalar
+*.exe
+*.o
+*.obj
+*.out
+
+# editör ayarları (istersen bunu silip .vscode'u repoya alabilirsin)
+.vscode/
