@@ -19,7 +19,7 @@ int main() {
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    GLFWwindow* window = glfwCreateWindow(800, 600, "DIKDORTGEN", NULL, NULL);
+    GLFWwindow* window = glfwCreateWindow(800, 600, "Triangle", NULL, NULL);
     if (window == NULL){
         std::cout << "Failed to create GLFW window" << std::endl;
         glfwTerminate();
@@ -63,9 +63,6 @@ int main() {
     glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3* sizeof(float)));
     glEnableVertexAttribArray(1);
 
-    unsigned int shaderProgram;
-    shaderProgram = glCreateProgram();
-
     while(!glfwWindowShouldClose(window))
     {
         processInput(window);
@@ -76,7 +73,6 @@ int main() {
         ourShader.use();
         glBindVertexArray(VAO);
         glDrawArrays(GL_TRIANGLES, 0, 3);
-
 
         glfwSwapBuffers(window);
         glfwPollEvents();    
