@@ -71,11 +71,6 @@ int main() {
         glClear(GL_COLOR_BUFFER_BIT);
 
         ourShader.use();
-
-        int offSetPosition = glGetUniformLocation(ourShader.ID, "offSet");
-
-        glUniform1f(offSetPosition, 0.5f);
-
         glBindVertexArray(VAO);
         glDrawArrays(GL_TRIANGLES, 0, 3);
 
