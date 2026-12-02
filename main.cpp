@@ -4,6 +4,8 @@
 #include "shader.h"
 #include "stb_image.h"
 
+float mixValue = 0.2f;
+
 void framebuffer_size_callback(GLFWwindow* window, int width, int height){
     glViewport(0, 0, width, height);
 }
@@ -139,7 +141,18 @@ int main() {
         glActiveTexture(GL_TEXTURE1);
         glBindTexture(GL_TEXTURE_2D, texture2);
 
+        if(glfwGetKey(window, GLFW_KEY_UP) && mixValue < 1 )
+        {
+            mixValue += 0.001f;
+        }
+
+        if(glfwGetKey(window, GLFW_KEY_DOWN)  && mixValue > 0)
+        {
+            mixValue -= 0.001f;
+        }
+
         ourShader.use();
+        ourShader.setFloat("mixValue", mixValue);
 
         glBindVertexArray(VAO);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
