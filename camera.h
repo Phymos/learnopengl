@@ -1,0 +1,57 @@
+#pragma once
+
+#include <glad/glad.h>
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <GLFW/glfw3.h>
+
+class Camera
+{
+    public:
+        glm::vec3 position;
+        glm::vec3 front;
+        glm::vec3 up;
+        float yaw;
+        float pitch;
+        float fov;
+        float speed;
+        float sensivity;
+
+        // constructor: kamera oluşturulunca başlangıç değerleri
+    Camera()
+    {
+        position = glm::vec3(0.0f, 0.0f, 3.0f);
+        yaw = -90.0f;
+        speed = 0.05f;
+    }
+
+    glm::mat4 GetViewMatrix()
+    {
+
+    }
+
+    void ProcessKeyboard(GLFWwindow* window, float deltaTime)
+    {
+        float velocity = speed * deltaTime;
+        glm::vec3 right = glm::normalize(glm::cross(front, up));
+
+        if(glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
+            position += velocity * front;
+        if(glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+            position -= velocity * front;
+        if(glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
+            position -= velocity * right;
+        if(glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+            position += velocity * right;
+    }
+
+    void ProcessMouse(float xoffset, float yoffset)
+    {
+
+    }
+
+    void ProcessScroll(float yoffset)
+    {
+
+    }
+};
