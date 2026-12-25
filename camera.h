@@ -51,6 +51,9 @@ class Camera
             position -= velocity * right;
         if(glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
             position += velocity * right;
+
+        if(position.y > 0 || position.y < 0)
+            position.y = 0;
     }
 
     void ProcessMouse(float xoffset, float yoffset)
