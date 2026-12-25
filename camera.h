@@ -47,7 +47,22 @@ class Camera
 
     void ProcessMouse(float xoffset, float yoffset)
     {
+        xoffset *= sensivity;
+        yoffset *= sensivity;
 
+        yaw += xoffset;
+        pitch += yoffset;
+
+        if(pitch > 89.0f)
+            pitch = 89.0f;
+        if(pitch < -89.0f)
+            pitch = -89.0f;
+
+        glm::vec3 direction;
+        direction.x = cos(glm::radians(yaw)) * cos(glm::radians(pitch));
+        direction.y = sin(glm::radians(pitch));
+        direction.z = sin(glm::radians(yaw)) * cos(glm::radians(pitch));
+        front = glm::normalize(direction);
     }
 
     void ProcessScroll(float yoffset)
