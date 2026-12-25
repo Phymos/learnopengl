@@ -34,6 +34,8 @@ class Camera
     {
         glm::mat4 view;
         view = glm::lookAt(position, position + front, up);
+
+        return view;
     }
 
     void ProcessKeyboard(GLFWwindow* window, float deltaTime)
