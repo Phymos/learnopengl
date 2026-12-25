@@ -21,13 +21,19 @@ class Camera
     Camera()
     {
         position = glm::vec3(0.0f, 0.0f, 3.0f);
+        front = glm::vec3(0.0f, 0.0f, -1.0f);
+        up = glm::vec3(0.0f, 1.0f, 0.0f);
         yaw = -90.0f;
-        speed = 0.05f;
+        pitch = 0.0f;
+        speed = 2.5f;
+        fov = 45.0f;
+        sensivity = 0.1f;
     }
 
     glm::mat4 GetViewMatrix()
     {
-
+        glm::mat4 view;
+        view = glm::lookAt(position, position + front, up);
     }
 
     void ProcessKeyboard(GLFWwindow* window, float deltaTime)
